@@ -1,16 +1,18 @@
 package main
 
 import (
-	"fmt"
 	"log"
 
 	"github.com/gin-gonic/gin"
+	"github.com/mhatrejeets/ticket-booking-service/controller"
 	"github.com/mhatrejeets/ticket-booking-service/db"
+	"github.com/mhatrejeets/ticket-booking-service/repository"
 	"github.com/mhatrejeets/ticket-booking-service/routes"
+	"github.com/mhatrejeets/ticket-booking-service/service"
 )
 
 func main() {
-	fmt.Println("Tickex started")
+	log.Println("Tickex started")
 	pool, err := db.Connect()
 	if err != nil {
 		log.Fatal(err)
@@ -18,7 +20,10 @@ func main() {
 
 	defer pool.Close()
 	router := gin.Default()
-	routes.SetupRoutes(router)
+	repo := repository.NewRepository(pool)
+	svc := service.NewService(repo)
+	ctl := controller.NewController(svc)
+	routes.SetupRoutes(router, ctl)
 
 	router.Run("localhost:8080")
 }

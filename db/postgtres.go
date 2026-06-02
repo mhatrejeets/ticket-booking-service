@@ -7,7 +7,7 @@ import (
 )
 
 func Connect() (*pgxpool.Pool, error) {
-	connStr := "postgres://postgres:password@localhost:5432/tikex"
+	connStr := "postgres://postgres:MITU22BTCS0357@localhost:5432/postgres"
 
 	db, err := pgxpool.New(context.Background(), connStr)
 	if err != nil {

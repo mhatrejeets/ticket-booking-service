@@ -5,7 +5,7 @@ import (
 	"github.com/mhatrejeets/ticket-booking-service/controller"
 )
 
-func SetupRoutes(router *gin.Engine) {
+func SetupRoutes(router *gin.Engine, ctl *controller.Controller) {
 	router.GET("/health", controller.Health)
-	router.POST("login", controller.Signup)
+	router.POST("/signup", ctl.Signup)
 }
